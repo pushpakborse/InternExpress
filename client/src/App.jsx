@@ -1,28 +1,34 @@
-import { useEffect, useState } from 'react';
-import { fetchHealth } from './services/health.service.js';
-
-const MESSAGES = {
-  checking: 'Checking the server…',
-  ok: 'Server and database are connected',
-  error: 'Cannot reach the server or database',
-};
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
+import { GuestRoutes, ProtectedRoutes } from './components/AccessRoutes.jsx';
+import Layout from './components/Layout.jsx';
+import AuthProvider from './context/AuthProvider.jsx';
+import ApplicationsPage from './pages/ApplicationsPage.jsx';
+import EditApplicationPage from './pages/EditApplicationPage.jsx';
+import LoginPage from './pages/LoginPage.jsx';
+import NewApplicationPage from './pages/NewApplicationPage.jsx';
+import NotFoundPage from './pages/NotFoundPage.jsx';
+import RegisterPage from './pages/RegisterPage.jsx';
 
 export default function App() {
-  const [status, setStatus] = useState('checking');
-
-  useEffect(() => {
-    fetchHealth()
-      .then(() => setStatus('ok'))
-      .catch(() => setStatus('error'));
-  }, []);
-
   return (
-    <main className="home">
-      <h1>Internship Tracker</h1>
-      <p>Keep every application, interview and follow-up in one place.</p>
-      <p className={`status status--${status}`} role="status">
-        {MESSAGES[status]}
-      </p>
-    </main>
+    <BrowserRouter>
+      <AuthProvider>
+        <Routes>
+          <Route element={<GuestRoutes />}>
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/register" element={<RegisterPage />} />
+          </Route>
+          <Route element={<ProtectedRoutes />}>
+            <Route element={<Layout />}>
+              <Route path="/" element={<Navigate to="/applications" replace />} />
+              <Route path="/applications" element={<ApplicationsPage />} />
+              <Route path="/applications/new" element={<NewApplicationPage />} />
+              <Route path="/applications/:id/edit" element={<EditApplicationPage />} />
+            </Route>
+          </Route>
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </AuthProvider>
+    </BrowserRouter>
   );
 }
