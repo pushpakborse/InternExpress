@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import mongoose from 'mongoose';
 import {
+  changeStatus,
   createApplication,
   deleteApplication,
   getApplication,
@@ -12,6 +13,7 @@ import { requireAuth } from '../middleware/requireAuth.js';
 import { validateBody, validateQuery } from '../middleware/validate.js';
 import { AppError } from '../utils/AppError.js';
 import {
+  changeStatusSchema,
   createApplicationSchema,
   listApplicationsSchema,
   updateApplicationSchema,
@@ -31,6 +33,7 @@ router.post('/', validateBody(createApplicationSchema), createApplication);
 router.get('/summary', getSummary);
 router.get('/:id', getApplication);
 router.patch('/:id', validateBody(updateApplicationSchema), updateApplication);
+router.patch('/:id/status', validateBody(changeStatusSchema), changeStatus);
 router.delete('/:id', deleteApplication);
 
 export default router;

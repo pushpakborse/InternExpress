@@ -49,6 +49,8 @@ export const updateApplicationSchema = z
   .partial()
   .refine((changes) => Object.keys(changes).length > 0, 'Send at least one field to update');
 
+export const changeStatusSchema = z.object({ status });
+
 const SORT_OPTIONS = ['newest', 'oldest', 'company', 'followUp'];
 
 export const listApplicationsSchema = z.object({

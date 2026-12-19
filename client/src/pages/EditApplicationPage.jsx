@@ -8,12 +8,13 @@ import { getApplication, updateApplication } from '../services/application.servi
 export default function EditApplicationPage() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const detailsPath = `/applications/${id}`;
   const load = useCallback(() => getApplication(id), [id]);
   const { data: application, error, reload } = useLoad(load);
 
   async function handleSubmit(values) {
     await updateApplication(id, values);
-    navigate('/applications');
+    navigate(detailsPath);
   }
 
   return (
@@ -26,6 +27,7 @@ export default function EditApplicationPage() {
           key={application.id}
           application={application}
           submitLabel="Save changes"
+          cancelTo={detailsPath}
           onSubmit={handleSubmit}
         />
       )}

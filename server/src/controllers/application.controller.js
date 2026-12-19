@@ -71,7 +71,13 @@ export async function getSummary(req, res) {
 }
 
 export async function createApplication(req, res) {
-  const application = await Application.create({ ...req.body, user: req.user._id });
+  const status = req.body.status ?? APPLICATION_STATUSES[0];
+  const application = await Application.create({
+    ...req.body,
+    status,
+    statusHistory: [{ status, changedAt: new Date() }],
+    user: req.user._id,
+  });
   res.status(201).json({ application });
 }
 
@@ -87,6 +93,25 @@ export async function updateApplication(req, res) {
       runValidators: true,
     }),
   );
+  res.json({ application });
+}
+
+export async function changeStatus(req, res) {
+  const { status } = req.body;
+
+  // Matching on the old status makes the check and the change a single operation,
+  // so two requests at the same moment cannot record the same change twice.
+  const application = await Application.findOneAndUpdate(
+    { ...ownedBy(req), status: { $ne: status } },
+    { $set: { status }, $push: { statusHistory: { status, changedAt: new Date() } } },
+    { returnDocument: 'after', runValidators: true },
+  );
+
+  if (!application) {
+    assertFound(await Application.exists(ownedBy(req)));
+    const message = 'The application already has this status';
+    throw new AppError(400, message, { status: message });
+  }
   res.json({ application });
 }
 

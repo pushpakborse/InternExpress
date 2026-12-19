@@ -25,13 +25,15 @@ body,
 p,
 h1,
 h2,
-ul {
+ul,
+ol {
   margin: 0;
 }
 
 h1 {
   font-size: 1.625rem;
   line-height: 1.25;
+  overflow-wrap: anywhere;
 }
 
 a {
@@ -136,6 +138,11 @@ a {
   color: var(--color-text);
 }
 
+.header__nav {
+  display: flex;
+  gap: 1.25rem;
+}
+
 .header__nav a {
   text-decoration: none;
 }
@@ -153,6 +160,7 @@ a {
 
 .page {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
   max-width: 60rem;
   margin: 0 auto;
@@ -240,6 +248,115 @@ a {
   color: var(--color-danger);
 }
 
+/* Filters */
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.875rem;
+  align-items: end;
+}
+
+.filters .field {
+  flex: 1 1 9rem;
+}
+
+.filters .field:first-child {
+  flex: 2 1 16rem;
+}
+
+/* Dashboard */
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: 0.875rem;
+  padding: 0;
+  list-style: none;
+}
+
+.tile {
+  display: grid;
+  padding: 0.875rem 1.125rem;
+  text-decoration: none;
+  color: var(--color-muted);
+}
+
+.tile:hover {
+  border-color: var(--color-accent);
+}
+
+.tile__value {
+  font-size: 1.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--color-text);
+}
+
+.section {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.section > h2 {
+  font-size: 1.25rem;
+}
+
+/* Application details */
+
+.details {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.5rem;
+}
+
+.details dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+  gap: 1.125rem;
+  margin: 0;
+}
+
+.details dt {
+  color: var(--color-muted);
+}
+
+.details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.details__wide {
+  grid-column: 1 / -1;
+}
+
+.details__notes {
+  white-space: pre-wrap;
+}
+
+.history {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.history li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  align-items: center;
+}
+
+.history time {
+  color: var(--color-muted);
+}
+
+.overdue {
+  font-weight: 600;
+  color: var(--color-danger);
+}
+
 /* Application list */
 
 .applications {
@@ -259,7 +376,8 @@ a {
   border-top: 1px solid var(--color-border);
 }
 
-.application h2 {
+.application h3 {
+  margin: 0;
   font-size: 1.0625rem;
 }
 
@@ -278,6 +396,19 @@ a {
 }
 
 @media (max-width: 45rem) {
+  /* Leaves room for the menu and the log out button on one line. */
+  .header__user {
+    display: none;
+  }
+
+  .header__brand {
+    flex-basis: 100%;
+  }
+
+  .header .button {
+    margin-left: auto;
+  }
+
   .application {
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: start;

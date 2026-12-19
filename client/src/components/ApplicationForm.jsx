@@ -5,7 +5,7 @@ import { today } from '../utils/date.js';
 import FormField from './FormField.jsx';
 
 /** Used for both adding and editing. Pass `application` when editing. */
-export default function ApplicationForm({ application, submitLabel, onSubmit }) {
+export default function ApplicationForm({ application, submitLabel, cancelTo, onSubmit }) {
   const { handleSubmit, isSubmitting, message, fieldErrors } = useSubmit(onSubmit);
 
   return (
@@ -94,7 +94,7 @@ export default function ApplicationForm({ application, submitLabel, onSubmit }) 
         <button type="submit" className="button" disabled={isSubmitting}>
           {isSubmitting ? 'Saving…' : submitLabel}
         </button>
-        <Link to="/applications" className="button button--secondary">
+        <Link to={cancelTo} className="button button--secondary">
           Cancel
         </Link>
       </div>

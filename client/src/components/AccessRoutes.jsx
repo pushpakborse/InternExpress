@@ -14,5 +14,5 @@ export function GuestRoutes() {
   const { user } = useAuth();
   const location = useLocation();
 
-  return user ? <Navigate to={location.state?.from ?? '/applications'} replace /> : <Outlet />;
+  return user ? <Navigate to={location.state?.from ?? '/dashboard'} replace /> : <Outlet />;
 }

@@ -19,10 +19,11 @@ export default function Layout() {
     <>
       <header className="header">
         <div className="header__inner">
-          <Link to="/applications" className="header__brand">
+          <Link to="/dashboard" className="header__brand">
             Internship Tracker
           </Link>
           <nav className="header__nav" aria-label="Main">
+            <NavLink to="/dashboard">Dashboard</NavLink>
             <NavLink to="/applications">Applications</NavLink>
           </nav>
           <span className="header__user">{user.name}</span>

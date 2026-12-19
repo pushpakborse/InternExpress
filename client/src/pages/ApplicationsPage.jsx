@@ -1,28 +1,46 @@
-import { useState } from 'react';
-import { Link } from 'react-router';
+import { useCallback } from 'react';
+import { Link, useSearchParams } from 'react-router';
+import ApplicationFilters from '../components/ApplicationFilters.jsx';
+import ApplicationList from '../components/ApplicationList.jsx';
 import LoadError from '../components/LoadError.jsx';
-import StatusBadge from '../components/StatusBadge.jsx';
+import { DEFAULT_SORT, SORT_LABELS } from '../constants/sortOptions.js';
+import { STATUS_LABELS } from '../constants/statuses.js';
+import { useDeleteApplication } from '../hooks/useDeleteApplication.js';
 import { useLoad } from '../hooks/useLoad.js';
-import { deleteApplication, listApplications } from '../services/application.service.js';
-import { formatDate } from '../utils/date.js';
+import { listApplications } from '../services/application.service.js';
+
+/** Filters live in the address, so they survive a refresh and the back button. */
+function useFilters() {
+  const [params, setParams] = useSearchParams();
+  const status = params.get('status');
+  const sort = params.get('sort');
+
+  const filters = {
+    search: params.get('search') ?? '',
+    status: Object.hasOwn(STATUS_LABELS, status) ? status : '',
+    sort: Object.hasOwn(SORT_LABELS, sort) ? sort : DEFAULT_SORT,
+  };
+
+  function setFilters(next) {
+    const used = Object.entries(next).filter(
+      ([name, value]) => value && !(name === 'sort' && value === DEFAULT_SORT),
+    );
+    setParams(used, { replace: true });
+  }
+
+  return [filters, setFilters];
+}
 
 export default function ApplicationsPage() {
-  const { data: applications, error, reload } = useLoad(listApplications);
-  const [deleteError, setDeleteError] = useState(null);
-
-  async function handleDelete({ id, company, role }) {
-    if (!window.confirm(`Delete your ${role} application to ${company}? This cannot be undone.`)) {
-      return;
-    }
-    setDeleteError(null);
-    try {
-      await deleteApplication(id);
-    } catch (failure) {
-      setDeleteError(failure.message);
-    }
-    // Also after a failure, as the application may already be gone.
-    reload();
-  }
+  const [filters, setFilters] = useFilters();
+  const { search, status, sort } = filters;
+  const load = useCallback(
+    () => listApplications({ search, status, sort }),
+    [search, status, sort],
+  );
+  const { data: applications, error, reload } = useLoad(load);
+  const { confirmAndDelete, deleteError } = useDeleteApplication(reload);
+  const isFiltered = Boolean(search || status);
 
   return (
     <>
@@ -32,6 +50,7 @@ export default function ApplicationsPage() {
           Add application
         </Link>
       </div>
+      <ApplicationFilters filters={filters} onChange={setFilters} />
       {deleteError && (
         <p className="alert" role="alert">
           {deleteError}
@@ -39,52 +58,24 @@ export default function ApplicationsPage() {
       )}
       {error && <LoadError message={error.message} onRetry={reload} />}
       {!error && !applications && <p className="notice">Loading…</p>}
-      {applications?.length === 0 && (
+      {applications?.length === 0 && !isFiltered && (
         <p className="notice">No applications yet. Add the first one you have sent.</p>
       )}
+      {applications?.length === 0 && isFiltered && (
+        <div className="notice">
+          <p>No applications match these filters.</p>
+          <button
+            type="button"
+            className="button button--secondary"
+            onClick={() => setFilters({ sort })}
+          >
+            Clear filters
+          </button>
+        </div>
+      )}
       {applications?.length > 0 && (
-        <ul className="applications card">
-          {applications.map((application) => (
-            <ApplicationRow
-              key={application.id}
-              application={application}
-              onDelete={() => handleDelete(application)}
-            />
-          ))}
-        </ul>
+        <ApplicationList applications={applications} onDelete={confirmAndDelete} />
       )}
     </>
-  );
-}
-
-function ApplicationRow({ application, onDelete }) {
-  const { id, company, role, status, location, appliedDate, followUpDate } = application;
-  const name = `${role} at ${company}`;
-
-  return (
-    <li className="application">
-      <div className="application__main">
-        <h2>{company}</h2>
-        <p>{location ? `${role}, ${location}` : role}</p>
-      </div>
-      <StatusBadge status={status} />
-      <div className="application__dates">
-        <p>Applied {formatDate(appliedDate)}</p>
-        {followUpDate && <p>Follow up {formatDate(followUpDate)}</p>}
-      </div>
-      <div className="application__actions">
-        <Link to={`/applications/${id}/edit`} aria-label={`Edit ${name}`}>
-          Edit
-        </Link>
-        <button
-          type="button"
-          className="link-button"
-          aria-label={`Delete ${name}`}
-          onClick={onDelete}
-        >
-          Delete
-        </button>
-      </div>
-    </li>
   );
 }

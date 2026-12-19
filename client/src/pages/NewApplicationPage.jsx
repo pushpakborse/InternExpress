@@ -13,7 +13,11 @@ export default function NewApplicationPage() {
   return (
     <>
       <h1>Add application</h1>
-      <ApplicationForm submitLabel="Add application" onSubmit={handleSubmit} />
+      <ApplicationForm
+        submitLabel="Add application"
+        cancelTo="/applications"
+        onSubmit={handleSubmit}
+      />
     </>
   );
 }
