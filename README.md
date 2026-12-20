@@ -7,7 +7,8 @@ An internship application tracker built with the MERN stack. It helps students k
 Students often apply to many companies at once and lose track of where each application stands and when to follow up. This app keeps every application in one place, records each status change and shows which follow-ups are due.
 
 - **Repository:** https://github.com/pushpakborse/InternExpress
-- **Deployment:** runs in Docker, with the app and MongoDB in separate containers. See [Docker deployment](#docker-deployment) to start it with one command.
+- **App URL (Docker):** http://127.0.0.1:8080/ (opens on the computer where the containers are running)
+- **Deployment:** the app and MongoDB run in separate Docker containers. See [Docker deployment](#docker-deployment) to start them with one command.
 
 ## Features
 
