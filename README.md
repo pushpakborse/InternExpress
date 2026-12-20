@@ -51,8 +51,9 @@ Students often apply to many companies at once and lose track of where each appl
 | Backend | Node.js, Express 5 |
 | Database | MongoDB, Mongoose |
 | Validation | Zod |
-| Login | JSON Web Tokens in an httpOnly cookie, bcrypt |
-| Tests | Node.js test runner, Supertest |
+| Security | JSON Web Tokens in an httpOnly cookie, bcrypt, Helmet, rate limiting |
+| Tests | Node.js test runner and Supertest (API), Playwright (browser) |
+| Code quality | Oxlint, Prettier, GitHub Actions |
 
 ## Architecture
 
@@ -87,6 +88,9 @@ server/
     config/       environment and database connection
     utils/        login token and error class
   tests/          API tests
+
+e2e/              browser tests
+.github/          automatic checks on every push
 ```
 
 ### Design decisions
@@ -96,6 +100,17 @@ server/
 - **Calendar dates are stored as `YYYY-MM-DD` text.** They never shift by a day between time zones.
 - **Animations use only CSS and browser features.** No animation library is needed, and moving parts stop after a few seconds, so an open page stays idle.
 - **The login token is in an httpOnly cookie.** Scripts on the page cannot read it.
+
+### Problems and solutions
+
+| Problem | Solution |
+|---|---|
+| Two status changes sent at the same moment could both be recorded. | The check for the old status and the change are one database operation. A test sends two at once and expects one to fail. |
+| A date saved as a point in time can show as the day before in another time zone. | Dates without a time are stored and compared as text. |
+| Invalid links were refused with a message that did not help: "Invalid URL". | Each rule has its own message, such as "Enter a link starting with http:// or https://". |
+| A long company name pushed the details page wider than a phone screen. | Long words now wrap, and a browser test covers it. |
+| Trains on the login page kept using about half of a processor core. | They stop after two trips. Measured use then falls to about 1%. |
+| The animation library added about 60 KB of compressed JavaScript. | A small hook, `useFlip.js`, and CSS replaced it. |
 
 ### API
 
@@ -145,9 +160,11 @@ You need:
 
 | Setting | Meaning |
 |---|---|
+| `NODE_ENV` | `development`, or `production` to serve the built frontend as well |
 | `PORT` | Port for the API. Keep 5000, because the frontend expects it during development. |
 | `MONGODB_URI` | MongoDB connection string |
 | `JWT_SECRET` | Signs login tokens. At least 32 characters. |
+| `TRUSTED_PROXIES` | Number of proxies in front of the server. Keep 0 on your own computer. |
 
 ## Run
 
@@ -157,17 +174,31 @@ npm run dev
 
 Open http://localhost:5173 and create an account.
 
+### Production
+
+Set `NODE_ENV=production` in `server/.env`, then:
+
+```
+npm run build
+npm start
+```
+
+Express now serves both the API and the frontend at http://localhost:5000. A public site must use HTTPS, because the login cookie is only sent over a secure connection.
+
 ## Test
 
-```
-npm test
-```
+MongoDB must be running. The tests use temporary databases and delete them afterwards, so your own data is not touched. To use a different MongoDB server, set `TEST_MONGODB_URI`.
 
-The API tests need MongoDB running. They use temporary databases and delete them afterwards, so your own data is not touched. To use a different MongoDB server, set `TEST_MONGODB_URI`.
+| Command | What it checks |
+|---|---|
+| `npm test` | API: accounts, sessions, access between users, validation, status history, search, sorting and errors |
+| `npm run test:e2e` | The main workflows in a real browser, using the production build |
+| `npm run lint` | Likely mistakes in the code |
+| `npm run format:check` | Consistent formatting |
 
-They cover accounts and sessions, access between users, validation, status history, search, sorting and error responses. The main workflows were also checked in Microsoft Edge at desktop and phone sizes.
+Before the first browser test, run `npx playwright install chromium`. To use an installed browser instead, set `PLAYWRIGHT_CHANNEL` to `chrome` or `msedge`.
 
-`npm run lint` checks the frontend code, and `npm run build` creates its production build.
+GitHub Actions runs all of these on every push.
 
 ## Known limitations
 
@@ -175,8 +206,7 @@ They cover accounts and sessions, access between users, validation, status histo
 - Logging out clears the cookie in that browser, but a copied token would stay valid until it expires after 7 days.
 - There is no password reset or email verification.
 - Follow-ups are shown in the app only. No reminders are sent.
-- There are no automated tests for the frontend.
-- The project is set up for local use. Hosting it needs the built frontend and the API on the same domain.
+- Frontend helpers and components have no unit tests of their own. The browser tests cover them as part of each workflow.
 
 ## AI development experience
 
@@ -193,4 +223,4 @@ They cover accounts and sessions, access between users, validation, status histo
 
 ### Other AI tools
 
-Claude Code was used to plan and build the initial version of the application and its API tests.
+Claude Code was used to plan and build the initial version of the application, its design and its automated tests.

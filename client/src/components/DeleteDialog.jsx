@@ -16,7 +16,12 @@ export default function DeleteDialog({ application, error, isDeleting, onCancel,
   }
 
   return (
-    <dialog ref={dialogRef} className="dialog" aria-labelledby="delete-title" onCancel={handleCancel}>
+    <dialog
+      ref={dialogRef}
+      className="dialog"
+      aria-labelledby="delete-title"
+      onCancel={handleCancel}
+    >
       <h2 id="delete-title">Delete this application?</h2>
       <p>
         {application.role} at {application.company} and its status history will be removed. This

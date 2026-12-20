@@ -12,7 +12,7 @@ function saveTheme(theme) {
   }
 }
 
-/** index.html sets the first theme before the page is drawn, so there is no flash. */
+/** public/theme.js sets the first theme before the page is drawn, so there is no flash. */
 export default function ThemeToggle() {
   const [theme, setTheme] = useState(root.dataset.theme);
   const nextTheme = theme === 'dark' ? 'light' : 'dark';

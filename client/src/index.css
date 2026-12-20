@@ -320,7 +320,8 @@ a {
 .loading__bar {
   height: 5.5rem;
   border-radius: var(--radius-large);
-  background: linear-gradient(100deg, var(--border) 40%, var(--shine) 50%, var(--border) 60%) 0 0 / 300% 100%;
+  background: linear-gradient(100deg, var(--border) 40%, var(--shine) 50%, var(--border) 60%) 0 0 /
+    300% 100%;
   animation: shimmer 1.4s linear infinite;
 }
 
@@ -619,7 +620,8 @@ a {
   border: 4px solid var(--status);
   border-radius: 50%;
   opacity: 0;
-  animation: arrive var(--trip) calc(1.4s + var(--i) / var(--reached) * 0.8 * var(--trip)) var(--trips);
+  animation: arrive var(--trip) calc(1.4s + var(--i) / var(--reached) * 0.8 * var(--trip))
+    var(--trips);
   content: '';
 }
 

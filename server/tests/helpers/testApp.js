@@ -7,6 +7,7 @@ import request from 'supertest';
 const uri = new URL(process.env.TEST_MONGODB_URI ?? 'mongodb://127.0.0.1:27017');
 uri.pathname = `/internship_tracker_test_${process.pid}`;
 
+process.env.NODE_ENV = 'test';
 process.env.MONGODB_URI = uri.href;
 process.env.JWT_SECRET = 'only-used-by-the-automated-tests-000000';
 
@@ -36,9 +37,7 @@ export function useTestDatabase() {
   });
 
   beforeEach(async () => {
-    await Promise.all(
-      mongoose.modelNames().map((name) => mongoose.model(name).deleteMany({})),
-    );
+    await Promise.all(mongoose.modelNames().map((name) => mongoose.model(name).deleteMany({})));
   });
 
   after(async () => {

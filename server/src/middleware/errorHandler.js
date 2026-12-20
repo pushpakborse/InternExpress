@@ -1,7 +1,7 @@
 import { AppError } from '../utils/AppError.js';
 
 export function notFound(req, res, next) {
-  next(new AppError(404, `No route for ${req.method} ${req.path}`));
+  next(new AppError(404, `No route for ${req.method} ${req.originalUrl}`));
 }
 
 function toResponse(error) {

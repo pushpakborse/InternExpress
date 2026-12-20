@@ -29,7 +29,7 @@ const applicationSchema = new mongoose.Schema(
   {
     timestamps: true,
     toJSON: {
-      transform(doc, { _id, __v, user, ...application }) {
+      transform(doc, { _id, __v, user: _user, ...application }) {
         return { id: _id.toString(), ...application };
       },
     },
