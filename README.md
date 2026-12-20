@@ -1,6 +1,6 @@
-# Internship Application Tracker
+# InternExpress
 
-A MERN application that helps students keep track of their internship applications.
+An internship application tracker built with the MERN stack. It helps students keep track of their internship applications.
 
 Students often apply to many companies at once and lose track of where each application stands and when to follow up. This app keeps every application in one place, records each status change and shows which follow-ups are due.
 
@@ -54,6 +54,7 @@ Students often apply to many companies at once and lose track of where each appl
 | Security | JSON Web Tokens in an httpOnly cookie, bcrypt, Helmet, rate limiting |
 | Tests | Node.js test runner and Supertest (API), Playwright (browser) |
 | Code quality | Oxlint, Prettier, GitHub Actions |
+| Hosting | Docker, Docker Compose |
 
 ## Architecture
 
@@ -109,6 +110,7 @@ e2e/              browser tests
 | A date saved as a point in time can show as the day before in another time zone. | Dates without a time are stored and compared as text. |
 | Invalid links were refused with a message that did not help: "Invalid URL". | Each rule has its own message, such as "Enter a link starting with http:// or https://". |
 | A long company name pushed the details page wider than a phone screen. | Long words now wrap, and a browser test covers it. |
+| On some screen sizes, the map on the login page ran behind the app's name. | The map has its own row in the layout, and a browser test checks five screen sizes. |
 | Trains on the login page kept using about half of a processor core. | They stop after two trips. Measured use then falls to about 1%. |
 | The animation library added about 60 KB of compressed JavaScript. | A small hook, `useFlip.js`, and CSS replaced it. |
 
@@ -174,7 +176,21 @@ npm run dev
 
 Open http://localhost:5173 and create an account.
 
-### Production
+### Run with Docker
+
+With [Docker](https://www.docker.com/products/docker-desktop/) you need neither Node.js nor MongoDB. Create `server/.env` as described in steps 3 and 4 of the setup. Any long random text works as the secret. Then:
+
+```
+docker compose up -d --build
+```
+
+Open http://localhost:8080. To use another port, set `APP_PORT`.
+
+- MongoDB and the app start again by themselves after a crash or a restart of Docker.
+- The app waits until the database is ready.
+- The data is kept in a Docker volume. `docker compose down` keeps it, and `docker compose down -v` deletes it.
+
+### Production without Docker
 
 Set `NODE_ENV=production` in `server/.env`, then:
 

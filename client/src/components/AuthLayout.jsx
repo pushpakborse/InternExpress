@@ -8,12 +8,20 @@ export default function AuthLayout({ children }) {
   return (
     <main className="auth">
       <div className="auth__panel">
-        <RouteMap />
-        <RouteMapTrains />
         <Brand />
-        <p className="auth__tagline">
-          <FlipText text="Know where every application stands." />
-        </p>
+        {/* Has its own space, so the lines can never run behind the text. */}
+        <div className="auth__map">
+          <RouteMap />
+          <RouteMapTrains />
+        </div>
+        <div>
+          <p className="auth__tagline">
+            <FlipText text="Know where every application stands." />
+          </p>
+          <p className="auth__summary">
+            Track each internship from first application to final offer, and never miss a follow-up.
+          </p>
+        </div>
       </div>
       <div className="auth__side">
         <ThemeToggle />

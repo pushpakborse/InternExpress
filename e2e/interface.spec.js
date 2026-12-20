@@ -50,3 +50,33 @@ test('the production site sends security headers and raises no browser errors', 
   const unknownApi = await page.request.get('/api/unknown');
   expect(unknownApi.status()).toBe(404);
 });
+
+test('the login map never touches the name or the headline', async ({ page }) => {
+  for (const [width, height] of [
+    [1920, 1080],
+    [1366, 768],
+    [1280, 600],
+    [768, 1024],
+    [360, 740],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/login');
+    const name = await page.locator('.auth__panel .brand').boundingBox();
+    const map = await page.locator('.auth__map').boundingBox();
+    const headline = await page.locator('.auth__tagline').boundingBox();
+
+    const size = `${width}x${height}`;
+    expect(map.y, size).toBeGreaterThanOrEqual(name.y + name.height);
+    expect(headline.y, size).toBeGreaterThanOrEqual(map.y + map.height);
+  }
+});
+
+test('the password can be shown and hidden', async ({ page }) => {
+  await page.goto('/login');
+  const password = page.getByLabel('Password');
+  await expect(password).toHaveAttribute('type', 'password');
+  await page.getByRole('button', { name: 'Show' }).click();
+  await expect(password).toHaveAttribute('type', 'text');
+  await page.getByRole('button', { name: 'Hide' }).click();
+  await expect(password).toHaveAttribute('type', 'password');
+});

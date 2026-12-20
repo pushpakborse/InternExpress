@@ -1,27 +1,28 @@
+// Every line enters on the left and leaves on the right, well inside the top and bottom edges.
 const LINES = [
-  { color: '#a66bff', path: 'M-20 170 H170 L300 300 V470 L420 590 H640', delay: 0.15 },
-  { color: '#ffb224', path: 'M-20 240 H150 L250 340 H420 L520 240 V-20', delay: 0.3 },
-  { color: '#2bc48a', path: 'M-20 640 H150 L260 530 H450 L640 340', delay: 0.45 },
-  { color: '#4d7cff', path: 'M60 820 V560 L210 410 H360 L470 300 V120 L560 30 H640', delay: 0 },
+  { color: '#2bc48a', path: 'M-20 280 H110 L200 370 H620 L700 290 H820', delay: 0.45 },
+  { color: '#a66bff', path: 'M-20 80 H90 L260 250 H480 L590 140 H820', delay: 0.15 },
+  { color: '#ffb224', path: 'M-20 340 H470 L740 70 H820', delay: 0.3 },
+  { color: '#4d7cff', path: 'M-20 210 H140 L230 120 H420 L530 230 H820', delay: 0 },
 ];
 
 const STATIONS = [
-  [100, 170],
-  [150, 240],
-  [300, 410],
-  [60, 640],
-  [470, 290],
-  [300, 530],
-  [520, 120],
-  [420, 590],
-  [210, 410],
+  [180, 170],
+  [170, 340],
+  [325, 120],
+  [370, 250],
+  [330, 340],
+  [430, 370],
+  [515, 215],
+  [580, 230],
+  [670, 140],
 ];
 
 function MapLayer({ className, children }) {
   return (
     <svg
       className={`route-map ${className}`}
-      viewBox="0 0 600 800"
+      viewBox="0 55 800 330"
       preserveAspectRatio="xMidYMid slice"
       aria-hidden="true"
     >

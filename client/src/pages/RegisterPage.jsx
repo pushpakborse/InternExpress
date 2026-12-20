@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router';
 import AuthLayout from '../components/AuthLayout.jsx';
 import FormField from '../components/FormField.jsx';
+import PasswordInput from '../components/PasswordInput.jsx';
 import { useAuth } from '../context/authContext.js';
 import { useSubmit } from '../hooks/useSubmit.js';
 
@@ -11,8 +12,11 @@ export default function RegisterPage() {
 
   return (
     <AuthLayout>
-      <form className="form" onSubmit={handleSubmit}>
-        <h1>Create an account</h1>
+      <form className="form card" onSubmit={handleSubmit}>
+        <div>
+          <h1>Create an account</h1>
+          <p className="auth__hint">Free, and ready in less than a minute.</p>
+        </div>
         {message && (
           <p className="alert" role="alert">
             {message}
@@ -37,7 +41,7 @@ export default function RegisterPage() {
         <FormField
           label="Password (at least 8 characters)"
           name="password"
-          type="password"
+          as={PasswordInput}
           autoComplete="new-password"
           required
           minLength={8}
@@ -46,13 +50,13 @@ export default function RegisterPage() {
         <button type="submit" className="button" disabled={isSubmitting}>
           {isSubmitting ? 'Creating account…' : 'Create account'}
         </button>
+        <p className="auth__switch">
+          Already have an account?{' '}
+          <Link to="/login" state={location.state}>
+            Log in
+          </Link>
+        </p>
       </form>
-      <p>
-        Already have an account?{' '}
-        <Link to="/login" state={location.state}>
-          Log in
-        </Link>
-      </p>
     </AuthLayout>
   );
 }

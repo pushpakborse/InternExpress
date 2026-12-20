@@ -681,34 +681,64 @@ a.stop:hover .stop__mark {
 
 .auth {
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
+  grid-template-columns: 1.15fr 1fr;
   min-height: 100vh;
 }
 
+/* Name, map and headline each have their own row. */
 .auth__panel {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  overflow: hidden;
-  padding: 2.5rem;
+  display: grid;
+  grid-template-rows: auto minmax(7rem, 1fr) auto;
+  gap: 1.75rem;
+  padding: clamp(1.5rem, 3.2vw, 3.25rem);
   color: #ffffff;
   background: var(--panel);
 }
 
-.auth__panel .brand,
-.auth__tagline {
+.auth__panel .brand {
+  gap: 0.75rem;
+  font-size: 1.5rem;
+}
+
+.auth__panel .brand img {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.8rem;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 18%);
+}
+
+/* Reaches the sides of the panel, but not the rows above and below. */
+.auth__map {
   position: relative;
-  z-index: 1;
+  overflow: hidden;
+  /* On tall screens the map stays this high, so its sides are not cut off. */
+  align-self: center;
+  height: 100%;
+  max-height: 34rem;
+  margin: 0 calc(-1 * clamp(1.5rem, 3.2vw, 3.25rem));
+}
+
+.auth__map::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(var(--panel), transparent 15%, transparent 85%, var(--panel));
+  content: '';
 }
 
 .auth__tagline {
-  max-width: 11ch;
+  max-width: 17ch;
   font-family: var(--display);
-  font-size: clamp(2.5rem, 5vw, 4.25rem);
+  font-size: clamp(2.25rem, 4.2vw, 4rem);
   font-weight: 700;
-  line-height: 0.98;
+  line-height: 1.02;
   letter-spacing: -0.035em;
+}
+
+.auth__summary {
+  max-width: 44ch;
+  margin-top: 1rem;
+  font-size: 1.125rem;
+  color: var(--panel-muted);
 }
 
 .auth__side {
@@ -725,17 +755,21 @@ a.stop:hover .stop__mark {
 
 .auth__content {
   display: grid;
-  gap: 1.5rem;
   align-content: center;
-  animation: rise 0.6s var(--ease) both;
   width: 100%;
-  max-width: 28rem;
+  max-width: 31rem;
   margin: 0 auto;
-  padding: 2.5rem 1.5rem;
+  padding: 5rem 1.5rem 2.5rem;
+  animation: rise 0.6s var(--ease) both;
 }
 
-.auth__content .form {
-  padding: 0;
+.auth__hint {
+  margin-top: 0.375rem;
+  color: var(--muted);
+}
+
+.auth__switch {
+  text-align: center;
 }
 
 .route-map {
@@ -743,30 +777,13 @@ a.stop:hover .stop__mark {
   inset: 0;
   width: 100%;
   height: 100%;
-}
-
-.route-map--lines {
-  opacity: 0.7;
-}
-
-/* Each layer is drawn on its own, so the moving one does not redraw the other. */
-.route-map--lines,
-.route-map--trains {
+  /* Each layer is drawn on its own, so the moving one does not redraw the other. */
   will-change: transform;
-}
-
-/* Fades the map out behind the tagline, so the text stays easy to read. */
-.auth__panel::before {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  background: linear-gradient(transparent 45%, var(--panel) 66%);
-  content: '';
 }
 
 .route-map__line {
   fill: none;
-  stroke-width: 12;
+  stroke-width: 11;
   stroke-linejoin: round;
   stroke-dasharray: 1;
   animation: draw-stroke 1.8s var(--ease) both;
@@ -863,6 +880,30 @@ a.stop:hover .stop__mark {
 
 .field__error {
   color: var(--danger);
+}
+
+.password {
+  position: relative;
+  display: block;
+}
+
+.password input {
+  padding-right: 4.25rem;
+}
+
+.password button {
+  position: absolute;
+  top: 0;
+  right: 0.25rem;
+  height: 100%;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 600;
+  color: var(--link);
+  background: none;
+  cursor: pointer;
 }
 
 /* Filters */
@@ -1256,31 +1297,47 @@ a.stop:hover .stop__mark {
 
   .auth {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: 15rem 1fr;
+    grid-template-rows: auto 1fr;
   }
 
   .auth__panel {
-    padding: 1.5rem;
-  }
-
-  /* The logo and tagline fill the left side here, so the map keeps to the right. */
-  .auth__panel::before {
-    background:
-      linear-gradient(to right, var(--panel) 62%, transparent 82%),
-      linear-gradient(transparent 45%, var(--panel) 66%);
+    grid-template-rows: auto clamp(7rem, 24vw, 12rem) auto;
+    gap: 1rem;
   }
 
   .auth__tagline {
-    max-width: 16ch;
-    font-size: 2rem;
+    font-size: 1.875rem;
+  }
+
+  .auth__summary {
+    display: none;
+  }
+
+  /* Level with the name, in the corner of the whole page. */
+  .auth {
+    position: relative;
+  }
+
+  .auth__side {
+    position: static;
   }
 
   .auth__content {
     align-content: start;
+    padding: 1.25rem 1rem 2rem;
   }
 }
 
 @media (max-width: 40rem) {
+  .auth__panel .brand {
+    font-size: 1.25rem;
+  }
+
+  .auth__panel .brand img {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
   /* Leaves room for the menu and the log out button on one line. */
   .header__user {
     display: none;
