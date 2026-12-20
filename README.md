@@ -1,8 +1,13 @@
 # InternExpress
 
+[![CI](https://github.com/pushpakborse/InternExpress/actions/workflows/ci.yml/badge.svg)](https://github.com/pushpakborse/InternExpress/actions/workflows/ci.yml)
+
 An internship application tracker built with the MERN stack. It helps students keep track of their internship applications.
 
 Students often apply to many companies at once and lose track of where each application stands and when to follow up. This app keeps every application in one place, records each status change and shows which follow-ups are due.
+
+- **Repository:** https://github.com/pushpakborse/InternExpress
+- **Deployment:** runs in Docker, with the app and MongoDB in separate containers. See [Docker deployment](#docker-deployment) to start it with one command.
 
 ## Features
 
@@ -140,7 +145,12 @@ You need:
 - [Node.js](https://nodejs.org) 22.12 or newer
 - [MongoDB](https://www.mongodb.com/try/download/community) running locally, or a MongoDB Atlas connection string
 
-1. Clone the repository and open its folder.
+1. Clone the repository and open its folder:
+
+   ```
+   git clone https://github.com/pushpakborse/InternExpress.git
+   cd InternExpress
+   ```
 
 2. Install the packages:
 
@@ -176,15 +186,22 @@ npm run dev
 
 Open http://localhost:5173 and create an account.
 
-### Run with Docker
+### Docker deployment
 
-With [Docker](https://www.docker.com/products/docker-desktop/) you need neither Node.js nor MongoDB. Create `server/.env` as described in steps 3 and 4 of the setup. Any long random text works as the secret. Then:
+The app is deployed with Docker Compose as two containers:
+
+| Container | What it runs | Access |
+|---|---|---|
+| `app` | Express, serving the API and the built React frontend | http://localhost:8080 |
+| `mongodb` | MongoDB 8, with its data in a Docker volume | Only from the `app` container |
+
+With [Docker](https://www.docker.com/products/docker-desktop/) you need neither Node.js nor a MongoDB installation. Clone the repository and create `server/.env` as described in steps 1, 3 and 4 of the setup. Any long random text works as the secret. Then:
 
 ```
 docker compose up -d --build
 ```
 
-Open http://localhost:8080. To use another port, set `APP_PORT`.
+Open http://localhost:8080 on the same computer. To use another port, set `APP_PORT`. To check the app and its database, open http://localhost:8080/api/health.
 
 - MongoDB and the app start again by themselves after a crash or a restart of Docker.
 - The app waits until the database is ready.
