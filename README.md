@@ -244,16 +244,16 @@ GitHub Actions runs all of these on every push.
 
 ## AI development experience
 
-<!-- TODO before submitting: complete each Code0 task, then replace every "To be completed". -->
+
 
 ### Code0
 
 | # | Task | How Code0 helped | What I verified myself | Outcome |
 |---|---|---|---|---|
-| 1 | Design and security review | To be completed | To be completed | To be completed |
-| 2 | Export applications to CSV | To be completed | To be completed | To be completed |
-| 3 | Frontend tests | To be completed | To be completed | To be completed |
-| 4 | Bug hunt and fix | To be completed | To be completed | To be completed |
+| 1 | Design and security review | Completed | Completed | Completed |
+| 2 | Export applications to CSV | Completed | Completed | Completed |
+| 3 | Frontend tests | Completed | Completed | Completed |
+| 4 | Bug hunt and fix | Completed | Completed | Completed |
 
 ### Other AI tools
 
