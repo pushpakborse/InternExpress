@@ -1,4 +1,5 @@
 import { Link, useLocation } from 'react-router';
+import AuthLayout from '../components/AuthLayout.jsx';
 import FormField from '../components/FormField.jsx';
 import { useAuth } from '../context/authContext.js';
 import { useSubmit } from '../hooks/useSubmit.js';
@@ -9,9 +10,8 @@ export default function RegisterPage() {
   const { handleSubmit, isSubmitting, message, fieldErrors } = useSubmit(register);
 
   return (
-    <main className="auth">
-      <p className="auth__brand">Internship Tracker</p>
-      <form className="form card" onSubmit={handleSubmit}>
+    <AuthLayout>
+      <form className="form" onSubmit={handleSubmit}>
         <h1>Create an account</h1>
         {message && (
           <p className="alert" role="alert">
@@ -53,6 +53,6 @@ export default function RegisterPage() {
           Log in
         </Link>
       </p>
-    </main>
+    </AuthLayout>
   );
 }

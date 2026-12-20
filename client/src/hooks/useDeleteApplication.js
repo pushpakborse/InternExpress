@@ -1,22 +1,41 @@
 import { useState } from 'react';
 import { deleteApplication } from '../services/application.service.js';
 
-/** Asks for confirmation, deletes, then calls `onDone`. */
+/**
+ * Deletes after confirmation, then calls `onDone`.
+ * While `dialogProps` is set, show a DeleteDialog with them.
+ */
 export function useDeleteApplication(onDone) {
+  const [application, setApplication] = useState(null);
   const [error, setError] = useState(null);
+  const [isDeleting, setIsDeleting] = useState(false);
 
-  async function confirmAndDelete({ id, company, role }) {
-    if (!window.confirm(`Delete your ${role} application to ${company}? This cannot be undone.`)) {
-      return;
-    }
+  function askToDelete(target) {
     setError(null);
+    setApplication(target);
+  }
+
+  async function handleConfirm() {
+    setError(null);
+    setIsDeleting(true);
     try {
-      await deleteApplication(id);
+      await deleteApplication(application.id);
+      setApplication(null);
       onDone();
     } catch (failure) {
       setError(failure.message);
+    } finally {
+      setIsDeleting(false);
     }
   }
 
-  return { confirmAndDelete, deleteError: error };
+  const dialogProps = application && {
+    application,
+    error,
+    isDeleting,
+    onCancel: () => setApplication(null),
+    onConfirm: handleConfirm,
+  };
+
+  return { askToDelete, dialogProps };
 }

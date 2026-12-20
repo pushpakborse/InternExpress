@@ -1,12 +1,21 @@
+import { useRef } from 'react';
 import { Link } from 'react-router';
+import { useFlip } from '../hooks/useFlip.js';
 import { formatDate } from '../utils/date.js';
 import FollowUpDate from './FollowUpDate.jsx';
+import MiniTrack from './MiniTrack.jsx';
 import StatusBadge from './StatusBadge.jsx';
 
-/** Edit and delete links are only shown when `onDelete` is given. */
+/**
+ * Rows slide to their new place when the order changes.
+ * Edit and delete links are only shown when `onDelete` is given.
+ */
 export default function ApplicationList({ applications, onDelete }) {
+  const listRef = useRef(null);
+  useFlip(listRef);
+
   return (
-    <ul className="applications card">
+    <ul ref={listRef} className="applications">
       {applications.map((application) => (
         <ApplicationRow key={application.id} application={application} onDelete={onDelete} />
       ))}
@@ -19,14 +28,17 @@ function ApplicationRow({ application, onDelete }) {
   const name = `${role} at ${company}`;
 
   return (
-    <li className="application">
+    <li className="application" data-status={status} data-flip={id} data-enter>
       <div className="application__main">
         <h3>
           <Link to={`/applications/${id}`}>{company}</Link>
         </h3>
         <p>{location ? `${role}, ${location}` : role}</p>
       </div>
-      <StatusBadge status={status} />
+      <div className="application__status">
+        <StatusBadge status={status} />
+        <MiniTrack application={application} />
+      </div>
       <div className="application__dates">
         <p>Applied {formatDate(appliedDate)}</p>
         {followUpDate && (

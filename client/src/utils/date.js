@@ -24,3 +24,8 @@ export function formatDate(isoDate) {
 export function formatDateTime(timestamp) {
   return new Date(timestamp).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
 }
+
+/** Day and month only, for tight spaces. */
+export function formatShortDate(timestamp) {
+  return new Date(timestamp).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+}

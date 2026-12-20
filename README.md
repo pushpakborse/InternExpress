@@ -13,9 +13,15 @@ Students often apply to many companies at once and lose track of where each appl
 - **Follow-ups:** overdue ones are highlighted, and the dashboard lists those due in the next 7 days.
 - **Dashboard:** counts by status, each linking to the matching applications.
 - **Validation and errors:** every field is checked on the server, and messages appear next to the field.
+- **Metro-line design:** each application moves along a line of stops. Animations show progress and changes, and they turn off when the device asks for reduced motion.
+- **Light and dark mode:** follows the device at first, then remembers the choice.
 - **Responsive layout:** works on desktop and phone screens.
 
 ## Screenshots
+
+### Login
+
+![Login page with an animated metro map](docs/screenshots/login.png)
 
 ### Dashboard
 
@@ -25,13 +31,17 @@ Students often apply to many companies at once and lose track of where each appl
 
 ![Application list with search, status filter and sorting](docs/screenshots/applications.png)
 
+### Dark mode
+
+![Dashboard in dark mode](docs/screenshots/dashboard-dark.png)
+
 ### Application details
 
 ![Application details with status history](docs/screenshots/details.png)
 
 ### Phone layout
 
-<img src="docs/screenshots/mobile-form.png" alt="Form for adding an application on a phone" width="300">
+<img src="docs/screenshots/mobile-list.png" alt="Application list on a phone" width="300">
 
 ## Technologies
 
@@ -61,11 +71,11 @@ route → login check → validation → controller → model
 client/src/
   pages/        one component per page
   components/   shared interface parts
-  hooks/        loading data, sending forms, deleting
+  hooks/        loading data, sending forms, deleting, sliding animations
   services/     all calls to the API
   context/      who is logged in
   constants/    status and sort labels
-  utils/        date and follow-up helpers
+  utils/        date, follow-up, progress and motion helpers
 
 server/
   src/
@@ -84,6 +94,7 @@ server/
 - **Ownership is part of every query.** Another user's application returns 404, so the API does not reveal that it exists.
 - **A status change is one database operation.** The status and its history cannot get out of step, even if two requests arrive together.
 - **Calendar dates are stored as `YYYY-MM-DD` text.** They never shift by a day between time zones.
+- **Animations use only CSS and browser features.** No animation library is needed, and moving parts stop after a few seconds, so an open page stays idle.
 - **The login token is in an httpOnly cookie.** Scripts on the page cannot read it.
 
 ### API

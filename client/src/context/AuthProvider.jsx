@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import LoadError from '../components/LoadError.jsx';
+import Loading from '../components/Loading.jsx';
 import { useLoad } from '../hooks/useLoad.js';
 import { setUnauthorizedHandler } from '../services/api.js';
 import * as authService from '../services/auth.service.js';
@@ -17,7 +18,11 @@ export default function AuthProvider({ children }) {
     return <LoadError message={error.message} onRetry={reload} />;
   }
   if (!session) {
-    return <p className="notice">Loading…</p>;
+    return (
+      <main className="page">
+        <Loading />
+      </main>
+    );
   }
   return <Session initialUser={session.user}>{children}</Session>;
 }
